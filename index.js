@@ -60,8 +60,9 @@ function today() {
 export async function apply(ctx) {
   const data = await readData()
 
+  // [FIX 2026-12-10] 退出时不再用启动内存快照覆盖磁盘（作品/记录被回退的根因）。磁盘为准。
   ctx.effect(() => async () => {
-    await writeData(data)
+    // no-op: 保留 effect 注册以维持生命周期，但不写回陈旧的 data
   })
 
   ctx.webServer.register({
@@ -107,9 +108,25 @@ export async function apply(ctx) {
     handler: async (req, res) => {
       const body = await readBody(req)
       if (body && body.data && typeof body.data === 'object') {
-        const ok = await writeData(body.data)
+        // [FIX 2026-12-10] 以磁盘最新数据为底，与提交数据并集合并（works/logs/checkins/projects/tasks 只增不减），避免前端旧 localStorage 全量覆盖导致丢失
+        const disk = await readData()
+        const MERGE_KEYS = ['works','logs','checkins','projects','tasks','todos','notes','caps']
+        const merged = { ...disk }
+        for (const k of MERGE_KEYS) {
+          const a = Array.isArray(disk[k]) ? disk[k] : []
+          const b = Array.isArray(body.data[k]) ? body.data[k] : []
+          const byId = new Map()
+          for (const item of a) { const key = (item && (item.id||item.date||JSON.stringify(item))) || JSON.stringify(item); byId.set(key, item) }
+          for (const item of b) { const key = (item && (item.id||item.date||JSON.stringify(item))) || JSON.stringify(item); if (!byId.has(key)) byId.set(key, item) }
+          merged[k] = [...byId.values()]
+        }
+        for (const k of Object.keys(body.data)) {
+          if (MERGE_KEYS.includes(k)) continue
+          if (k === 'plan' || k === 'planNotes' || k === 'credit' || k === 'onboarded' || k === 'planOpen') { merged[k] = body.data[k] }
+        }
+        const ok = await writeData(merged)
         res.setHeader('Content-Type', 'application/json')
-        res.end(JSON.stringify({ ok, data: body.data }))
+        res.end(JSON.stringify({ ok, data: merged }))
         return
       }
       res.statusCode = 400
