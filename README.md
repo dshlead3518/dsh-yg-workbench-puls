@@ -14,23 +14,19 @@
 ## 数据保存
 所有数据保存在本地：~/.dsh/workbench-plus/data.json（JSON 文件，随插件卸载而保留，卸载插件即停）。
 
-## 安装（整段复制给 agent 即可执行）
+## 安装
 
-**给 agent 的执行提示词（复制下面引用块整段发给任意 agent）：**
+**给 agent 的安装提示词（复制这一句即可）：**
 
-> 在本机安装 DSH 插件 dsh-yg-workbench-puls，desktop 和 web 两个 profile 都要装。
-> 1. 用 DSH 自带 CLI，可执行文件 "%LOCALAPPDATA%\Programs\DeepSeek Harness\DeepSeek Harness.exe"，用 --expose-internals 指向 "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\cli.js"。
-> 2. 执行 plugin add，命令必须带 -w（否则报 ERR_PNPM_ADDING_TO_ROOT）。desktop 与 web 各执行一次同一条命令。
-> 3. 验证：DSH 右下角出现 52x52 橙色按钮，点开 420x680 面板即安装成功。
-> 4. 数据保存在 ~/.dsh/workbench-plus/data.json，卸载插件数据保留。
+> 帮我安装 GitHub 上的 dshlead3518/dsh-yg-workbench-puls 插件。
 
-**一键复制（CMD / PowerShell 直接跑）：**
+agent 会用 DSH 自带 CLI 把 desktop 与 web 两个 profile 都装上（plugin add 必须带 -w），命令等价：
 
 ```
 "%LOCALAPPDATA%\Programs\DeepSeek Harness\DeepSeek Harness.exe" --expose-internals "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\cli.js" plugin add dsh-yg-workbench-puls -w
 ```
 
-web profile 再执行一次上面同一条命令（或运行仓库内 install.bat），即完成两个 profile 安装。
+验证：DSH 右下角出现 52x52 橙色按钮，点开 420x680 面板即成功。数据保存在 ~/.dsh/workbench-plus/data.json，卸载后数据保留。
 
 ## 卸载
 plugin remove 后按钮即消失，本地数据文件保留。
