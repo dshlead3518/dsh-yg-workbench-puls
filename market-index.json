@@ -1,7 +1,7 @@
 {
   "name": "dsh-yg-workbench-puls",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "entry": "https://github.com/dshlead3518/dsh-yg-workbench-puls",
   "install": "DeepSeek Harness plugin (dsh plugin add dsh-yg-workbench-puls)",
-  "publishedAt": "2026-12-10"
+  "publishedAt": "2026-12-11"
 }
