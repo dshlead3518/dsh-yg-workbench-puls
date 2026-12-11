@@ -16,10 +16,10 @@
 
 ## 安装
 
-给 agent 的安装提示词（点右上角复制按钮，整段发给 agent 即可）：
+给 agent 的安装提示词（点代码块右上角复制按钮，整段发给 agent 即可）：
 
 ```
-帮我安装 GitHub 上的 dshlead3518/dsh-yg-workbench-puls 插件。
+帮我安装 GitHub 上的 dshlead3518/dsh-yg-workbench-puls 插件（用仓库 codeload tarball 地址安装，别用 npm 裸包名）。
 ```
 
 ## 卸载
