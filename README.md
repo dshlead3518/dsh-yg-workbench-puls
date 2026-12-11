@@ -19,8 +19,16 @@
 给 agent 的安装提示词（点代码块右上角复制按钮，整段发给 agent 即可）：
 
 ```
-帮我安装 GitHub 上的 dshlead3518/dsh-yg-workbench-puls 插件（用仓库 codeload tarball 地址安装，别用 npm 裸包名）。
+帮我安装 GitHub 上的 dshlead3518/dsh-yg-workbench-puls 插件。
 ```
+
+agent 收到后会打开本仓库并按下面命令安装（npm 裸包名会 404，必须用 GitHub tarball）：
+
+```
+"%LOCALAPPDATA%\Programs\DeepSeek Harness\DeepSeek Harness.exe" --expose-internals "%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\cli.js" plugin --profile web add "https://codeload.github.com/dshlead3518/dsh-yg-workbench-puls/tar.gz/refs/heads/main" -w
+```
+
+把 `--profile web` 换成 `--profile desktop` 再执行一次。装完右下角出现 52x52 橙色按钮即成功。
 
 ## 卸载
 plugin remove 后按钮即消失，本地数据文件保留。
