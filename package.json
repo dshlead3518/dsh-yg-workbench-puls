@@ -1,0 +1,43 @@
+{
+  "name": "dsh-yg-workbench-puls",
+  "version": "1.4.0",
+  "type": "module",
+  "description": "橙长台 OrangeDesk：DSH 个人成长工作台，五资本每日打分/打卡、30天最小行动、项目、记录、作品，位置记忆，AI 按规则读写并联动 TODO 板",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "sync-server.mjs",
+    "client",
+    "public",
+    "cordis.patch.yml",
+    "install.bat",
+    "README.md",
+    "_migrate.js",
+    "market-index.json"
+  ],
+  "dsh": {
+    "category": "extension",
+    "displayName": "橙长台 · OrangeDesk",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ],
+      "icon": "./public/icon.png"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.0"
+  }
+}

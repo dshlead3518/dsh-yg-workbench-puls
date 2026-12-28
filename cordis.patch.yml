@@ -1,0 +1,4 @@
+# dsh-yg-workbench-puls 橙长台 bundle patch
+- insert:
+    - id: dsh-yg-workbench-puls
+      name: dsh-yg-workbench-puls
